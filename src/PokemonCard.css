@@ -1,0 +1,236 @@
+/* Pokemon Card Flashcard Styles */
+
+.pokemon-card-container {
+  perspective: 1000px;
+  cursor: pointer;
+  height: 100%;
+}
+
+.pokemon-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  min-height: 400px;
+}
+
+.pokemon-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.pokemon-card-front,
+.pokemon-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  background: white;
+}
+
+.pokemon-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Card Header */
+.pokemon-card-header {
+  padding: 16px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 60px;
+}
+
+.pokemon-id {
+  font-weight: bold;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.pokemon-name {
+  font-weight: 700;
+  font-size: 18px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Front Side */
+.pokemon-card-front {
+  background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+}
+
+.pokemon-card-image {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(240, 240, 240, 0.4));
+}
+
+.pokemon-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-width: 200px;
+  max-height: 200px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+}
+
+.pokemon-card-types {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 12px;
+  flex-wrap: wrap;
+}
+
+.type-badge {
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.5px;
+}
+
+/* Back Side - Stats */
+.pokemon-stats {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.stat-label {
+  font-weight: 600;
+  color: #333;
+}
+
+.stat-bar {
+  height: 8px;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.stat-value {
+  text-align: right;
+  font-weight: 600;
+  color: #666;
+}
+
+/* Footer */
+.pokemon-card-footer {
+  padding: 12px;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.02);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.tap-hint {
+  font-size: 11px;
+  color: #999;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .pokemon-card {
+    min-height: 380px;
+  }
+
+  .pokemon-card-header {
+    padding: 12px;
+    min-height: 50px;
+  }
+
+  .pokemon-name {
+    font-size: 16px;
+  }
+
+  .pokemon-id {
+    font-size: 12px;
+  }
+
+  .pokemon-card-image img {
+    max-width: 150px;
+    max-height: 150px;
+  }
+
+  .pokemon-stats {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .stat-row {
+    font-size: 12px;
+    grid-template-columns: 35px 1fr 35px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pokemon-card {
+    min-height: 350px;
+  }
+
+  .pokemon-card-header {
+    padding: 10px;
+    min-height: 45px;
+  }
+
+  .pokemon-name {
+    font-size: 14px;
+  }
+
+  .pokemon-id {
+    font-size: 11px;
+  }
+
+  .pokemon-card-image {
+    padding: 12px;
+  }
+
+  .pokemon-card-image img {
+    max-width: 120px;
+    max-height: 120px;
+  }
+
+  .type-badge {
+    padding: 4px 10px;
+    font-size: 10px;
+  }
+
+  .pokemon-stats {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .stat-row {
+    font-size: 11px;
+    grid-template-columns: 32px 1fr 32px;
+  }
+}

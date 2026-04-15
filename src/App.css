@@ -1,0 +1,309 @@
+/* App Container */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+}
+
+/* Header */
+.app-header {
+  background: linear-gradient(135deg, #f84f31 0%, #d63e1d 100%);
+  color: white;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.app-title {
+  font-size: 36px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.trainer-info {
+  text-align: right;
+}
+
+.trainer-label {
+  font-size: 13px;
+  margin: 0;
+  opacity: 0.95;
+  font-weight: 500;
+}
+
+.trainer-name {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 4px 0 0 0;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+.pokemon-section {
+  width: 100%;
+}
+
+.map-section {
+  width: 100%;
+}
+
+.map-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  height: 500px;
+  position: sticky;
+  top: 80px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 12px 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f84f31;
+}
+
+/* Trainer Setup */
+.trainer-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 40px 20px;
+}
+
+.setup-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.setup-form {
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  width: 100%;
+  max-width: 400px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #333;
+  font-size: 15px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #f84f31;
+  box-shadow: 0 0 0 3px rgba(248, 79, 49, 0.1);
+}
+
+.form-button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #f84f31 0%, #d63e1d 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(248, 79, 49, 0.3);
+}
+
+.form-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(248, 79, 49, 0.4);
+}
+
+.form-button:active {
+  transform: translateY(0);
+}
+
+/* Footer */
+.app-footer {
+  background: #333;
+  color: #999;
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+  margin-top: 40px;
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+/* Responsive - Tablet */
+@media (max-width: 1024px) {
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .trainer-info {
+    text-align: center;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-section {
+    display: none;
+  }
+
+  .app-title {
+    font-size: 32px;
+  }
+
+  .main-content {
+    padding: 20px 16px;
+  }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+  .app-header {
+    padding: 16px;
+  }
+
+  .header-content {
+    gap: 12px;
+  }
+
+  .app-title {
+    font-size: 28px;
+    letter-spacing: 1px;
+  }
+
+  .trainer-label {
+    font-size: 12px;
+  }
+
+  .trainer-name {
+    font-size: 18px;
+  }
+
+  .main-content {
+    padding: 16px 12px;
+  }
+
+  .setup-form {
+    padding: 32px 24px;
+  }
+
+  .setup-title {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+}
+
+/* Responsive - Small Mobile */
+@media (max-width: 480px) {
+  .app-header {
+    padding: 12px;
+    position: relative;
+  }
+
+  .header-content {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .app-title {
+    font-size: 24px;
+    letter-spacing: 0.5px;
+  }
+
+  .trainer-label {
+    font-size: 11px;
+  }
+
+  .trainer-name {
+    font-size: 16px;
+  }
+
+  .main-content {
+    padding: 12px 8px;
+  }
+
+  .setup-form {
+    padding: 24px 20px;
+  }
+
+  .setup-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .form-input {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .form-button {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .app-footer {
+    font-size: 12px;
+    padding: 16px;
+  }
+}

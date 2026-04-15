@@ -1,0 +1,216 @@
+/* Gym Map Styles */
+
+.gym-map-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  display: flex;
+}
+
+.gym-map {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Gym Markers */
+.gym-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  transform: scale(1);
+}
+
+.gym-marker:hover {
+  transform: scale(1.2);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Mapbox Popup Styles */
+.mapboxgl-popup-content {
+  background: white !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+.gym-popup {
+  padding: 12px;
+}
+
+.gym-popup h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+}
+
+.gym-popup p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.mapboxgl-popup-anchor-top .mapboxgl-popup-tip {
+  border-top-color: white !important;
+}
+
+.mapboxgl-popup-anchor-bottom .mapboxgl-popup-tip {
+  border-bottom-color: white !important;
+}
+
+.mapboxgl-popup-anchor-left .mapboxgl-popup-tip {
+  border-left-color: white !important;
+}
+
+.mapboxgl-popup-anchor-right .mapboxgl-popup-tip {
+  border-right-color: white !important;
+}
+
+/* Gym Details Card */
+.gym-details-card {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 280px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  animation: slideIn 0.3s ease;
+  z-index: 10;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.gym-details-header {
+  padding: 16px;
+  color: white;
+}
+
+.gym-details-header h3 {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.gym-type {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+}
+
+.gym-details-body {
+  padding: 16px;
+  background: white;
+}
+
+.gym-details-body p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.gym-details-body strong {
+  color: #333;
+  font-weight: 600;
+}
+
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 11;
+}
+
+.close-btn:hover {
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .gym-map-container {
+    min-height: 300px;
+  }
+
+  .gym-details-card {
+    width: 260px;
+    bottom: 12px;
+    right: 12px;
+  }
+
+  .gym-marker {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gym-map-container {
+    min-height: 250px;
+  }
+
+  .gym-details-card {
+    width: 240px;
+    bottom: 10px;
+    right: 10px;
+  }
+
+  .gym-details-header {
+    padding: 12px;
+  }
+
+  .gym-details-header h3 {
+    font-size: 16px;
+  }
+
+  .gym-details-body {
+    padding: 12px;
+  }
+
+  .gym-details-body p {
+    font-size: 13px;
+    margin: 6px 0;
+  }
+
+  .gym-marker {
+    width: 32px;
+    height: 32px;
+    border-width: 2px;
+    font-size: 16px;
+  }
+}
